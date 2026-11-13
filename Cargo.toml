@@ -1,0 +1,32 @@
+[package]
+name = "coolapk-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Standalone Rust CLI for the Coolapk community"
+license = "MIT"
+repository = "https://github.com/LIghtJUNction/coolapk-cli"
+homepage = "https://github.com/LIghtJUNction/coolapk-cli"
+readme = "README.md"
+keywords = ["coolapk", "cli", "social", "android"]
+categories = ["command-line-utilities"]
+include = ["src/**", "tests/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "CHANGELOG.md", "rust-toolchain.toml"]
+
+[[bin]]
+name = "coolapk"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+base64 = "0.23.1"
+bcrypt = "0.19.3"
+clap = { version = "4.6.7", features = ["derive"] }
+md5 = "0.8.1"
+percent-encoding = "2.3.2"
+quick-xml = { version = "0.42.0", features = ["serialize", "overlapped-lists"] }
+regex = "1.13.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "json", "multipart", "rustls", "cookies", "query", "form"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tempfile = "3.27.0"
+zip = { version = "9.5.1", default-features = false, features = ["deflate"] }

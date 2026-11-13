@@ -1,0 +1,86 @@
+{
+  "hot": [
+    "热榜",
+    "/page?url=V9_HOME_TAB_RANKING"
+  ],
+  "news": [
+    "快讯",
+    "/page?url=V11_HOME_TAB_NEWS"
+  ],
+  "headline": [
+    "头条",
+    "/main/headline"
+  ],
+  "topic": [
+    "话题",
+    "/page?url=V9_HOME_TAB_TOPIC"
+  ],
+  "video": [
+    "视频",
+    "/page?url=V9_HOME_TAB_SHIPIN"
+  ],
+  "wenda": [
+    "问答",
+    "/page?url=V9_HOME_TAB_WENDA"
+  ],
+  "xianliao": [
+    "闲聊",
+    "/page?url=V8_HUODONG_XIANLIAO_20210523"
+  ],
+  "secondhand": [
+    "二手交易",
+    "#/feed/ershouList?dataListType=staggered"
+  ],
+  "secondhand_apple": [
+    "二手苹果",
+    "#/feed/ershouList?brand=1005&dataListType=staggered"
+  ],
+  "digital": [
+    "数码",
+    "/page?url=V10_DIGITAL_HOME"
+  ],
+  "phone": [
+    "手机",
+    "/page?url=V10_CHANNEL_SJB"
+  ],
+  "computer": [
+    "电脑",
+    "/page?url=V8_ZHUANTI_COMPUTER_20230413"
+  ],
+  "system": [
+    "系统ROM",
+    "/page?url=V13_DIGITAL_ROM"
+  ],
+  "sheying": [
+    "摄影",
+    "/page?url=V13_HOME_SHEYING"
+  ],
+  "meihua": [
+    "美化",
+    "/page?url=V11_HOME_MEIHUA"
+  ],
+  "kaixiang": [
+    "开箱",
+    "/page?url=V13_IOSHOME_OPENSHOW"
+  ],
+  "car": [
+    "汽车",
+    "/page?url=V11_HOME_CAR"
+  ],
+  "waishe": [
+    "外设",
+    "/page?url=V14_WAISHE"
+  ],
+  "coolpic": [
+    "酷图",
+    "/page?url=V11_FIND_COOLPIC"
+  ],
+  "goods": [
+    "好物",
+    "/page?url=V11_FIND_GOOD_GOODS_HOME"
+  ],
+  "newphone": [
+    "新机",
+    "/page?url=V11_HOME_NEW"
+  ]
+}
