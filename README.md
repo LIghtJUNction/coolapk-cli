@@ -97,7 +97,11 @@ coolapk login --sms --code 123456
 coolapk search '小米 & 解锁' --page 2 --pretty
 coolapk topic '手机摄影' --feeds --raw
 coolapk feed 123456 --no-replies | jq .
+# 历史动态游标：ID 从实际上一页结果中取得，不要猜测
+coolapk user 123456 --feeds --page 3 --first-item 987654 --last-item 876543
 ```
+
+`--first-item` 与 `--last-item` 仅适用于 `user --feeds`，分别传给 API 的 `firstItem` 与 `lastItem`；不提供时保留原有按页查询。页码、游标和去重进度应一起保存。接口空页只能说明该次请求没有返回内容，不能证明账号全部历史均已读取；游标不会绕过服务端的可见范围或访问限制。
 
 ## Agent 技能
 

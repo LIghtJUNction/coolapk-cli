@@ -136,6 +136,10 @@ enum Command {
         feeds: bool,
         #[arg(long, conflicts_with = "feeds")]
         profile: bool,
+        #[arg(long, requires = "feeds")]
+        first_item: Option<u64>,
+        #[arg(long, requires = "feeds")]
+        last_item: Option<u64>,
         #[command(flatten)]
         page: Page,
     },
@@ -235,6 +239,26 @@ enum Message {
         pic: Option<String>,
     },
 }
+fn user_query(
+    uid: u64,
+    page: u32,
+    first_item: Option<u64>,
+    last_item: Option<u64>,
+) -> Vec<(String, String)> {
+    let mut query = pairs(&[
+        ("uid", &uid.to_string()),
+        ("page", &page.to_string()),
+        ("isIncludeTop", "1"),
+    ]);
+    if let Some(id) = first_item {
+        query.push(("firstItem".into(), id.to_string()));
+    }
+    if let Some(id) = last_item {
+        query.push(("lastItem".into(), id.to_string()));
+    }
+    query
+}
+
 fn pairs(items: &[(&str, &str)]) -> Vec<(String, String)> {
     items
         .iter()
@@ -460,6 +484,8 @@ fn run(cli: &Cli) -> Result<Value> {
             uid,
             feeds,
             profile,
+            first_item,
+            last_item,
             page,
         } => get(
             if *feeds {
@@ -469,11 +495,7 @@ fn run(cli: &Cli) -> Result<Value> {
             } else {
                 "/v6/user/space"
             },
-            pairs(&[
-                ("uid", &uid.to_string()),
-                ("page", &page.page.to_string()),
-                ("isIncludeTop", "1"),
-            ]),
+            user_query(*uid, page.page, *first_item, *last_item),
         ),
         Command::Topic { tag, feeds, page } => get(
             if *feeds {
@@ -604,6 +626,33 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn user_history_cursor_is_opt_in_and_requires_feed_mode() {
+        assert!(Cli::try_parse_from(["coolapk", "user", "1", "--last-item", "2"]).is_err());
+        assert!(
+            Cli::try_parse_from([
+                "coolapk",
+                "user",
+                "1",
+                "--feeds",
+                "--first-item",
+                "9",
+                "--last-item",
+                "2",
+                "--page",
+                "3"
+            ])
+            .is_ok()
+        );
+        let query = user_query(1, 3, Some(9), Some(2));
+        assert!(query.contains(&("firstItem".into(), "9".into())));
+        assert!(query.contains(&("lastItem".into(), "2".into())));
+        assert!(
+            !user_query(1, 1, None, None)
+                .iter()
+                .any(|(k, _)| k == "firstItem" || k == "lastItem")
+        );
+    }
     #[test]
     fn online_identity_never_outputs_credentials() {
         let value = online_identity(
