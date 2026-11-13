@@ -99,6 +99,16 @@ coolapk topic '手机摄影' --feeds --raw
 coolapk feed 123456 --no-replies | jq .
 ```
 
+## Agent 技能
+
+仓库在 `.agents/skills/` 提供三个通用技能：
+
+- `coolapk-search`：搜索、阅读原帖和评论，并给出来源。
+- `coolapk-post`：按用户授权发布，上传图片并回读确认，超时后先查重。
+- `coolapk-style`：读取本人历史，学习并使用个人写作风格。
+
+**开源的是技能流程，不是用户的具体风格。** `coolapk-style` 将风格档案、原帖样本、证据和分析结果保存在 CLI 配置目录的 `writing-style/<UID>/` 中，置于仓库外；它们不随 Git、crates 包或 Release 分发。采集脚本会拒绝向 Git 仓库内写入私有样本。具体学习与发帖均按用户指令执行，不因安装技能而自动发生。
+
 ## 验证与限制
 
 ```sh
