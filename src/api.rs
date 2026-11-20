@@ -173,6 +173,7 @@ pub fn compact(value: &mut Value) {
                 let images = map
                     .get("picArr")
                     .and_then(Value::as_array)
+                    .filter(|arr| !arr.is_empty())
                     .cloned()
                     .or_else(|| {
                         map.get("pic").and_then(Value::as_str).map(|pic| {
@@ -219,6 +220,70 @@ mod tests {
         assert_eq!(
             value,
             json!({"false":false,"count":0,"images":["https://example.com/a.jpg"]})
+        );
+    }
+    #[test]
+    fn compact_falls_back_from_empty_pic_arr_to_pic() {
+        let mut value = json!({
+            "picArr": [],
+            "pic": "https://example.com/a.jpg",
+            "count": 0,
+            "enabled": false
+        });
+        compact(&mut value);
+        assert_eq!(
+            value,
+            json!({
+                "pic": "https://example.com/a.jpg",
+                "count": 0,
+                "enabled": false,
+                "images": ["https://example.com/a.jpg"]
+            })
+        );
+    }
+    #[test]
+    fn compact_prioritizes_nonempty_pic_arr_over_pic() {
+        let mut value = json!({
+            "picArr": ["https://example.com/arr.jpg"],
+            "pic": "https://example.com/pic.jpg"
+        });
+        compact(&mut value);
+        assert_eq!(
+            value,
+            json!({
+                "picArr": ["https://example.com/arr.jpg"],
+                "pic": "https://example.com/pic.jpg",
+                "images": ["https://example.com/arr.jpg"]
+            })
+        );
+    }
+    #[test]
+    fn compact_preserves_existing_images_and_recurses_arrays() {
+        let mut value = json!([
+            {
+                "images": ["https://example.com/existing.jpg"],
+                "picArr": ["https://example.com/arr.jpg"],
+                "pic": "https://example.com/pic.jpg"
+            },
+            {
+                "picArr": [],
+                "pic": "https://example.com/fallback.jpg"
+            }
+        ]);
+        compact(&mut value);
+        assert_eq!(
+            value,
+            json!([
+                {
+                    "images": ["https://example.com/existing.jpg"],
+                    "picArr": ["https://example.com/arr.jpg"],
+                    "pic": "https://example.com/pic.jpg"
+                },
+                {
+                    "pic": "https://example.com/fallback.jpg",
+                    "images": ["https://example.com/fallback.jpg"]
+                }
+            ])
         );
     }
     #[test]
