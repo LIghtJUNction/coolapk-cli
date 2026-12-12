@@ -1,5 +1,9 @@
 # coolapk-cli
 
+<!-- readmeter:views -->
+![README](https://github.com/LIghtJUNction/gh-readmeter/releases/download/portfolio-readmeters/repo-1456441333.gif)![README views (estimated)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FLIghtJUNction%2Fgh-readmeter%2Freleases%2Fassets%2F872076432&query=%24.download_count&label=README%20%E6%9F%A5%E7%9C%8B%E6%AC%A1%E6%95%B0%EF%BC%88%E4%BC%B0%E7%AE%97%EF%BC%89&style=flat-square&labelColor=24292f&color=087f70)
+<!-- /readmeter:views -->
+
 用 Rust 独立实现的酷安命令行客户端。只提供 CLI，不包含 MCP 服务或 Python 运行时。成功结果写入 stdout，运行错误以 JSON 写入 stderr 并返回非零退出码；参数用法错误由 clap 输出帮助文本。
 
 ## 安装
